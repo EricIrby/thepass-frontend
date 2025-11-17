@@ -1,36 +1,151 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BLKSHP OS - Frontend MVP
+
+Minimal Next.js frontend for internal company validation.
+
+## Purpose
+
+This is a **proof-of-concept** for internal demo only. NOT a customer-ready product.
+
+**Goal:** Demonstrate core value proposition to company leadership for adoption decision.
 
 ## Getting Started
 
-First, run the development server:
+### Installation
+
+```bash
+npm install
+```
+
+### Environment Setup
+
+Create `.env.local`:
+
+```env
+NEXT_PUBLIC_FRAPPE_API_URL=http://localhost:8000
+NEXTAUTH_URL=http://localhost:3000
+NEXTAUTH_SECRET=your-secret-here
+```
+
+### Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Tech Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Next.js 14 (App Router)
+- NextAuth.js v5 (Authentication)
+- TypeScript
+- Tailwind CSS
+- Frappe Backend APIs (30 endpoints ready)
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+frontend/
+├── app/
+│   ├── dashboard/         # Dashboard page
+│   ├── products/          # Products module (coming soon)
+│   ├── inventory/         # Inventory module (coming soon)
+│   ├── reports/           # Reports module (coming soon)
+│   ├── login/             # Login page
+│   └── api/auth/          # NextAuth API routes
+├── components/
+│   └── layout/            # Layout components (Sidebar, TopBar)
+├── lib/
+│   └── frappe-client.ts   # Frappe API client
+├── types/
+│   └── next-auth.d.ts     # NextAuth type extensions
+├── auth.ts                # NextAuth configuration
+└── middleware.ts          # Route protection
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Frappe API Client
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See `lib/frappe-client.ts` for API integration:
 
-## Deploy on Vercel
+```typescript
+import { frappeClient } from '@/lib/frappe-client';
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+// Login
+await frappeClient.login('user@example.com', 'password');
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+// Get products
+const products = await frappeClient.getProducts();
+
+// Get inventory
+const balances = await frappeClient.getInventoryBalances();
+```
+
+## Features Implemented
+
+✅ **Authentication (BLK-MVP-03)**
+- NextAuth.js v5 with Frappe credentials provider
+- Login/logout functionality
+- Protected routes with middleware
+- Session management with JWT tokens
+
+✅ **Navigation Shell (BLK-MVP-04)**
+- Sidebar navigation with active state highlighting
+- Top bar with user info and sign out
+- Responsive layout component
+- Main dashboard with stats and quick actions
+
+✅ **Products Module (BLK-MVP-06, 07, 08)**
+- Products list with search and category filtering
+- Product detail view with full information
+- Create/Edit product forms with validation
+- Integration with Frappe API (CRUD operations)
+- Real-time data fetching and error handling
+
+✅ **Inventory Module (BLK-MVP-09)**
+- Inventory balance view with search and department filtering
+- Summary cards showing total items, quantity, and value
+- Real-time inventory levels across departments
+- Integration with Frappe API
+
+✅ **Pages**
+- Login page with error handling
+- Dashboard with user profile and quick links
+- Products list, detail, create, and edit pages
+- Inventory balance view
+- Reports page (placeholder)
+
+## MVP Timeline (2-3 Months)
+
+**Week 1-2:** ✅ Project setup, Auth, Navigation
+**Week 2-3:** ✅ Products Module (List, Detail, Forms)
+**Week 3:** ✅ Inventory Module (Balance View)
+**Week 4-8:** Polish, Testing, Internal Demo Prep
+**Week 9-12:** Company presentation and decision
+
+## Decision Point
+
+**End of Month 2-3:** Company decides YES/NO
+- ✅ YES → Phase 2 (FastAPI platform)
+- ❌ NO → Continue with Frappe Desk
+
+## Documentation
+
+- Strategy: `../apps/blkshp_os/docs/DEVELOPMENT-STRATEGY-MVP-TO-PLATFORM.md`
+- Timeline: `../apps/blkshp_os/docs/PROJECT-TIMELINE.md`
+- Issues: `../apps/blkshp_os/docs/LINEAR-MVP-ISSUES.md`
+
+---
+
+**Status:** Week 1-3 Complete ✅ (9/13 MVP issues done - 69%)
+**Next:** Polish & Demo Prep (BLK-MVP-10 to BLK-MVP-13)
+
+## Current Capabilities
+
+The MVP can now:
+- ✅ Authenticate users with Frappe credentials
+- ✅ Browse and search products
+- ✅ View detailed product information
+- ✅ Create and edit products
+- ✅ View inventory balances by department
+- ✅ Search and filter inventory items
+- ✅ Display real-time data from Frappe backend
