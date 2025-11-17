@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { frappeClient, InventoryBalance } from '@/lib/frappe-client';
 import Link from 'next/link';
+import { TableSkeleton, CardSkeleton } from '@/components/ui/Skeleton';
 
 export default function InventoryTable() {
   const [inventory, setInventory] = useState<InventoryBalance[]>([]);
@@ -70,9 +71,17 @@ export default function InventoryTable() {
 
   if (isLoading) {
     return (
-      <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-        <p className="text-gray-600 dark:text-gray-400">Loading inventory...</p>
+      <div className="space-y-6">
+        <div className="grid md:grid-cols-3 gap-6">
+          <CardSkeleton />
+          <CardSkeleton />
+          <CardSkeleton />
+        </div>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+          <div className="h-10 w-full bg-gray-100 dark:bg-gray-700 rounded animate-pulse mb-4"></div>
+          <div className="h-10 w-32 bg-gray-100 dark:bg-gray-700 rounded animate-pulse"></div>
+        </div>
+        <TableSkeleton rows={10} />
       </div>
     );
   }

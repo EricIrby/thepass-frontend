@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { frappeClient } from '@/lib/frappe-client';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts';
+import { ChartSkeleton } from '@/components/ui/Skeleton';
 
 export default function InventoryByDepartmentChart() {
   const [data, setData] = useState<Array<{ department: string; value: number; items: number }>>([]);
@@ -43,11 +44,7 @@ export default function InventoryByDepartmentChart() {
   };
 
   if (isLoading) {
-    return (
-      <div className="h-80 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-      </div>
-    );
+    return <ChartSkeleton />;
   }
 
   if (data.length === 0) {

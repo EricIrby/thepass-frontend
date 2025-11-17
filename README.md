@@ -134,10 +134,34 @@ const balances = await frappeClient.getInventoryBalances();
 - Timeline: `../apps/blkshp_os/docs/PROJECT-TIMELINE.md`
 - Issues: `../apps/blkshp_os/docs/LINEAR-MVP-ISSUES.md`
 
+## Deployment
+
+### Vercel (Recommended)
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/EricIrby/thepass-frontend)
+
+**Environment Variables Required:**
+- `NEXT_PUBLIC_FRAPPE_API_URL` - Your Frappe backend URL
+- `NEXTAUTH_URL` - Your deployment URL
+- `NEXTAUTH_SECRET` - Random secret (generate with `openssl rand -base64 32`)
+
+**Manual Deployment:**
+```bash
+# Install Vercel CLI
+npm install -g vercel
+
+# Deploy
+vercel
+
+# Set environment variables in Vercel dashboard
+# Then deploy to production
+vercel --prod
+```
+
 ---
 
-**Status:** Week 1-3 Complete ✅ (9/13 MVP issues done - 69%)
-**Next:** Polish & Demo Prep (BLK-MVP-10 to BLK-MVP-13)
+**Status:** 100% Complete ✅ (13/13 MVP issues done)
+**Timeline:** Week 3 of 12 - Ahead of schedule!
 
 ## Current Capabilities
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { frappeClient } from '@/lib/frappe-client';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
+import { ChartSkeleton } from '@/components/ui/Skeleton';
 
 const COLORS = ['#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#EC4899', '#14B8A6', '#F97316'];
 
@@ -41,11 +42,7 @@ export default function ProductsByCategoryChart() {
   };
 
   if (isLoading) {
-    return (
-      <div className="h-80 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-      </div>
-    );
+    return <ChartSkeleton />;
   }
 
   if (data.length === 0) {
